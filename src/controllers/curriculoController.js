@@ -63,4 +63,18 @@ async function excluirCurriculo(req, res){
     }
 }
 
-export default {mostrarCurriculos, mostrarCurriculoEspecifico, criarCurriculo, atualizarCurriculo, excluirCurriculo}
+async function criarPDF(req, res) {
+    try{
+        let curriculo = await curriculoService.criarPDFdoCurriculo(req.params.id)
+
+        if(curriculo === null){
+            return res.status(404).send({mensagem: "O ID não retornou nada"})
+        }
+
+        res.send(curriculo)
+    }catch(erro){
+        res.status(400).send({erro: erro.message})
+    }
+}
+
+export default {mostrarCurriculos, mostrarCurriculoEspecifico, criarCurriculo, atualizarCurriculo, excluirCurriculo, criarPDF}

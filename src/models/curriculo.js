@@ -31,6 +31,10 @@ let curriculoSchema = new mongoose.Schema({
         },
         default: "Prefiro não dizer"
     },
+    estudando: {
+        type: Boolean,
+        required: [true, "Precisamos que informe se está estudando ou não!"]
+    },
     formacao: {
         type: String,
         enum: {
@@ -46,6 +50,10 @@ let curriculoSchema = new mongoose.Schema({
             message: "{VALUE} não é uma vaga válida!"
         },
         default: "Desenvolvimento de Software"
+    },
+    categoria: {
+        type: String,
+        default: "Em análise"
     },
     detalhesDescricao : {
         type: String,

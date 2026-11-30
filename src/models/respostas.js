@@ -71,6 +71,10 @@ let respostasSchema = new mongoose.Schema({
             trim: true,
             maxlength: [200, "As respostas podem ter no máximo 200 caracteres;"]
         }
+    },
+    analise: {
+        type: String,
+        default: "Em análise"
     }}, 
 {
     timestamps: true
