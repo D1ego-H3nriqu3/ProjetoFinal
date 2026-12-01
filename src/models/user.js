@@ -15,8 +15,15 @@ let UserSchema = new mongoose.Schema({
     },
     senhaHash: {
         type: String,
-        required: true,
-        select: false
+        required: true
+        
+    },
+    cargo: {
+        type: String,
+        enum: {
+            values: ["user", "admin"],
+            message: "{VALUE} não é um tipo válido"
+        }
     }
 })
 

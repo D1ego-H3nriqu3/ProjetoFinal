@@ -47,15 +47,15 @@ async function criarPDFdoCurriculo(id) {
     let curriculo = await curriculoRepository.buscarPorId(id)
 
     let textoFormatado = `Nome: ${curriculo.nome}
-    Email: ${curriculo.email}
-    Telefone: ${curriculo.telefone}
-    Data Nascimento: ${curriculo.dataNascimento}
-    Genero: ${curriculo.genero}
-    Formação: ${curriculo.formacao}
-    Vaga: ${curriculo.vaga}
-    Categoria: ${curriculo.categoria}
-    Detalhes e informações extras: ${curriculo.detalhesDescricao}
-    `
+Email: ${curriculo.email}
+Telefone: ${curriculo.telefone}
+Data Nascimento: ${curriculo.dataNascimento}
+Genêro: ${curriculo.genero}
+Formação: ${curriculo.formacao}
+Vaga: ${curriculo.vaga}
+Categoria: ${curriculo.categoria}
+Detalhes e informações extras: ${curriculo.detalhesDescricao}
+`
     let PDF = await PDFCurriculo(textoFormatado)
     return await PDF
 }

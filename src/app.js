@@ -3,6 +3,7 @@ import { registrarLog } from "./middlewares/registrarLog.js";
 import { curriculoRoutes } from "./routes/curriculoRoutes.js";
 import { entrevistaRoutes } from "./routes/entrevistaRoutes.js";
 import { respostasRoutes } from "./routes/respostasRoutes.js";
+import { userRoutes } from "./routes/userRoutes.js";
 
 let router = express();
 
@@ -15,5 +16,6 @@ router.use(registrarLog);
 curriculoRoutes(router);
 entrevistaRoutes(router);
 respostasRoutes(router)
+userRoutes(router);
 
 export default router;
