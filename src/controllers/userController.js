@@ -23,7 +23,8 @@ async function criarUsuario(req, res){
         let usuario = await userService.criarUsuario({
             nome: req.body.nome,
             email: email,
-            senhaHash: senhaHash
+            senhaHash: senhaHash,
+            cargo: req.body.cargo
         })
     
         res.status(201).send(usuario)
