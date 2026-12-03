@@ -21,8 +21,8 @@ async function mostrarCurriculoEspecifico(req, res){
 
 async function criarCurriculo(req, res){
     try{
-        /*req.body.nome = req.usuario.nome
-        req.body.email = req.usuario.email*/
+        req.body.nome = req.usuario.nome
+        req.body.email = req.usuario.email
 
         let curriculo = await curriculoService.criarCurriculo(req.body)
 

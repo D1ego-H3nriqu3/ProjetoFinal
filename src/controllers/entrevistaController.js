@@ -33,6 +33,32 @@ async function criarEntrevista(req, res){
 
 async function atualizarEntrevista(req, res){
     try{
+        let entrevistaAtual = await entrevistaService.mostrarEntrevistaEspecifica(req.params.id)
+
+        if(entrevistaAtual === null){
+            return res.status(404).send({mensagem: "O ID não retornou nada"})
+        }
+        
+        if(!req.body.hardSkills.pergunta6){
+        req.body.hardSkills.pergunta6 = entrevistaAtual.hardSkills.pergunta6
+        }
+
+        if(!req.body.hardSkills.pergunta7){
+        req.body.hardSkills.pergunta7 = entrevistaAtual.hardSkills.pergunta7
+        }
+
+        if(!req.body.hardSkills.pergunta8){
+        req.body.hardSkills.pergunta8 = entrevistaAtual.hardSkills.pergunta8
+        }
+
+        if(!req.body.hardSkills.pergunta9){
+        req.body.hardSkills.pergunta9 = entrevistaAtual.hardSkills.pergunta9
+        }
+
+        if(!req.body.hardSkills.pergunta10){
+        req.body.hardSkills.pergunta10 = entrevistaAtual.hardSkills.pergunta10
+        }
+
         let entrevista = await entrevistaService.atualizarEntrevista(req.params.id, req.body)
     
         if(entrevista === null){

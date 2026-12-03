@@ -23,7 +23,8 @@ let UserSchema = new mongoose.Schema({
         enum: {
             values: ["user", "admin"],
             message: "{VALUE} não é um tipo válido"
-        }
+        },
+        default: "user"
     }
 })
 

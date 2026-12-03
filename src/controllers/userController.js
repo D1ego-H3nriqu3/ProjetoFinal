@@ -4,11 +4,11 @@ import bcrypt from "bcryptjs"
 
 async function criarUsuario(req, res){
     try{
-        if(!req.body.nome || !req.body.email || !req.body.senha || !req.body.cargo){
+        if(!req.body.nome || !req.body.email || !req.body.senha){
             return res.status(400).send({erro: "Nome, email, cargo e senha são obrigatórios"})
         }
     
-        if(req.body.senha.length <= 8){
+        if(req.body.senha.length < 8){
             return res.status(400).send({erro: "Senha deve ter no minimo 8 caracteres"})
         }
     
