@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import doc from "pdfkit";
 
 let UserSchema = new mongoose.Schema({
     nome: {
@@ -15,8 +16,8 @@ let UserSchema = new mongoose.Schema({
     },
     senhaHash: {
         type: String,
-        required: true
-        
+        required: [true, "A senha é obrigatória"],
+        select: false
     },
     cargo: {
         type: String,
@@ -25,7 +26,14 @@ let UserSchema = new mongoose.Schema({
             message: "{VALUE} não é um tipo válido"
         },
         default: "user"
-    }
+}},{
+    timestamps: true,
+    toJSON: {
+        transform: (doc, ret) => {
+            delete ret.senhaHash
+            return ret
+    },
+}
 })
 
 const Usuario = mongoose.model("Usuario", UserSchema)

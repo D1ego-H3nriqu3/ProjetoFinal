@@ -34,6 +34,16 @@ async function criarCurriculo(req, res){
 
 async function atualizarCurriculo(req, res){
     try{
+        let curriculoAtual = await curriculoService.mostrarCurriculoEspecifico(req.params.id)
+
+        if(curriculoAtual === null){
+            return res.status(404).send({mensagem: "O ID não retornou nada"})
+        }
+
+        if(curriculoAtual.email !== req.usuario.email){
+            return res.status(403).send({erro: "Este curriculo pertence a outra pessoa!"})
+        }
+
         delete req.body.nome
         delete req.body.email
 
@@ -51,6 +61,16 @@ async function atualizarCurriculo(req, res){
 
 async function excluirCurriculo(req, res){
     try{
+        let curriculoAtual = await curriculoService.mostrarCurriculoEspecifico(req.params.id)
+
+        if(curriculoAtual === null){
+            return res.status(404).send({mensagem: "O ID não retornou nada"})
+        }
+
+        if(curriculoAtual.email !== req.usuario.email){
+            return res.status(403).send({erro: "Este curriculo pertence a outra pessoa!"})
+        }
+
         let curriculo = await curriculoService.excluirCurriculo(req.params.id)
 
         if(curriculo === null){

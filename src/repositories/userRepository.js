@@ -9,7 +9,7 @@ async function buscarTodos(){
 }
 
 async function buscarPeloEmail(email){
-    return await Usuario.find({email: email})
+    return await Usuario.find({email: email}).select("+senhaHash")
 }
 
 export default {salvar, buscarTodos, buscarPeloEmail}
