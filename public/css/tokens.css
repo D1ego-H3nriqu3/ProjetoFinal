@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Tokens de design — azul corporativo suave
+   Todos os pares texto/fundo foram conferidos (ver README): texto comum
+   com contraste >= 7:1 (AAA) nos temas claro e escuro; componentes >= 3:1.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Superfícies */
+  --c-fundo: #F2F6FB;          /* névoa */
+  --c-superficie: #FFFFFF;
+  --c-superficie-2: #E6EFFA;   /* azul-gelo */
+  --c-superficie-3: #D3E3F6;
+  --c-borda: #C3D2E5;          /* decorativa (divisórias) */
+  --c-borda-forte: #5B7392;    /* campos e controles (>= 3:1) */
+
+  /* Texto */
+  --c-texto: #12243A;
+  --c-texto-suave: #3D4F67;
+
+  /* Ação principal */
+  --c-primaria: #285593;
+  --c-primaria-hover: #1C4074;
+  --c-primaria-texto: #FFFFFF;
+  --c-link: #1D4F91;
+  --c-link-hover: #12376B;
+  --c-foco: #1A4FA0;
+
+  /* Decorativas (nunca carregam informação sozinhas) */
+  --c-decor-1: #7FAEE3;
+  --c-decor-2: #B7D3F2;
+  --c-decor-3: #285593;
+
+  /* Estados — sempre acompanhados de ícone e texto */
+  --c-sucesso-fundo: #E3F3EC;  --c-sucesso-texto: #11503A;  --c-sucesso-borda: #2F7D61;
+  --c-atencao-fundo: #FFF3D6;  --c-atencao-texto: #6A4200;  --c-atencao-borda: #B7791F;
+  --c-erro-fundo: #FCE9E9;     --c-erro-texto: #8A1C1C;     --c-erro-borda: #B3261E;
+  --c-info-fundo: #E6EFFA;     --c-info-texto: #1B4175;     --c-info-borda: #4B78B5;
+  --c-perigo: #A32020;
+  --c-perigo-hover: #7F1717;
+
+  --c-sombra: 31 64 112;       /* rgb da sombra azulada */
+
+  /* Tipografia: fontes do sistema (rápidas, sem rastreamento, funcionam offline) */
+  --fonte: "Seravek", "Gill Sans Nova", "Segoe UI", "Ubuntu", Calibri, "Helvetica Neue", Roboto, system-ui, sans-serif;
+
+  --t-xs: 0.875rem;
+  --t-sm: 0.9375rem;
+  --t-base: 1.0625rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.5rem;
+  --t-2xl: 1.875rem;
+  --t-3xl: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);
+
+  /* Formas: raios diferentes por papel */
+  --raio-controle: 0.625rem;
+  --raio-painel: 1rem;
+  --raio-cartao: 1.25rem;
+
+  --alvo-min: 2.75rem;         /* 44px: área mínima de toque/clique */
+  --largura-max: 72rem;
+  --leitura: 68ch;
+}
+
+/* --- Tema escuro -------------------------------------------------------- */
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --c-fundo: #0E1B2C;  --c-superficie: #152638;  --c-superficie-2: #1C3149;  --c-superficie-3: #26405F;
+  --c-borda: #2F4A6B;  --c-borda-forte: #8AA3C2;
+  --c-texto: #E8F0FA;  --c-texto-suave: #B7C8DD;
+  --c-primaria: #8DBBF5;  --c-primaria-hover: #A8CCF8;  --c-primaria-texto: #0A1A2E;
+  --c-link: #9CC6F8;   --c-link-hover: #C2DCFB;  --c-foco: #B5D4FF;
+  --c-decor-1: #3F6FAF;  --c-decor-2: #2A4A75;  --c-decor-3: #8DBBF5;
+  --c-sucesso-fundo: #123428;  --c-sucesso-texto: #A8E6CB;  --c-sucesso-borda: #4FB68D;
+  --c-atencao-fundo: #3A2C0E;  --c-atencao-texto: #FFD98A;  --c-atencao-borda: #D9A441;
+  --c-erro-fundo: #3D1818;     --c-erro-texto: #FFB4B0;     --c-erro-borda: #E0625C;
+  --c-info-fundo: #17304F;     --c-info-texto: #BBD7F7;     --c-info-borda: #6D9AD3;
+  --c-perigo: #FFB4B0;  --c-perigo-hover: #FFD0CD;
+  --c-sombra: 0 0 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-tema="auto"] {
+    color-scheme: dark;
+    --c-fundo: #0E1B2C;  --c-superficie: #152638;  --c-superficie-2: #1C3149;  --c-superficie-3: #26405F;
+    --c-borda: #2F4A6B;  --c-borda-forte: #8AA3C2;
+    --c-texto: #E8F0FA;  --c-texto-suave: #B7C8DD;
+    --c-primaria: #8DBBF5;  --c-primaria-hover: #A8CCF8;  --c-primaria-texto: #0A1A2E;
+    --c-link: #9CC6F8;   --c-link-hover: #C2DCFB;  --c-foco: #B5D4FF;
+    --c-decor-1: #3F6FAF;  --c-decor-2: #2A4A75;  --c-decor-3: #8DBBF5;
+    --c-sucesso-fundo: #123428;  --c-sucesso-texto: #A8E6CB;  --c-sucesso-borda: #4FB68D;
+    --c-atencao-fundo: #3A2C0E;  --c-atencao-texto: #FFD98A;  --c-atencao-borda: #D9A441;
+    --c-erro-fundo: #3D1818;     --c-erro-texto: #FFB4B0;     --c-erro-borda: #E0625C;
+    --c-info-fundo: #17304F;     --c-info-texto: #BBD7F7;     --c-info-borda: #6D9AD3;
+    --c-perigo: #FFB4B0;  --c-perigo-hover: #FFD0CD;
+    --c-sombra: 0 0 0;
+  }
+}
+
+/* --- Alto contraste (continua azul, mas com contraste máximo) ------------ */
+:root[data-tema="contraste"] {
+  color-scheme: dark;
+  --c-fundo: #000814;  --c-superficie: #000814;  --c-superficie-2: #0A1A33;  --c-superficie-3: #12294D;
+  --c-borda: #FFFFFF;  --c-borda-forte: #FFFFFF;
+  --c-texto: #FFFFFF;  --c-texto-suave: #FFFFFF;
+  --c-primaria: #9CCBFF;  --c-primaria-hover: #CFE5FF;  --c-primaria-texto: #000814;
+  --c-link: #9CCBFF;   --c-link-hover: #CFE5FF;  --c-foco: #FFD60A;
+  --c-decor-1: #9CCBFF;  --c-decor-2: #12294D;  --c-decor-3: #9CCBFF;
+  --c-sucesso-fundo: #00140D;  --c-sucesso-texto: #9DF5CF;  --c-sucesso-borda: #9DF5CF;
+  --c-atencao-fundo: #1A1200;  --c-atencao-texto: #FFE08A;  --c-atencao-borda: #FFE08A;
+  --c-erro-fundo: #1F0000;     --c-erro-texto: #FFC2BE;     --c-erro-borda: #FFC2BE;
+  --c-info-fundo: #000F26;     --c-info-texto: #CFE5FF;     --c-info-borda: #9CCBFF;
+  --c-perigo: #FFC2BE;  --c-perigo-hover: #FFFFFF;
+  --c-sombra: 0 0 0;
+}
+
+/* --- Preferências de leitura -------------------------------------------- */
+:root[data-tamanho="112"] { font-size: 112.5%; }
+:root[data-tamanho="125"] { font-size: 125%; }
+:root[data-tamanho="150"] { font-size: 150%; }
+
+:root[data-fonte="legivel"] {
+  --fonte: "Atkinson Hyperlegible", Verdana, Tahoma, "DejaVu Sans", sans-serif;
+}
+
+/* Espaçamento recomendado pela WCAG 1.4.12 (sem cortar texto em lugar nenhum) */
+:root[data-espacamento="amplo"] body {
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  word-spacing: 0.12em;
+}
+:root[data-espacamento="amplo"] p { margin-block-end: 2em; }

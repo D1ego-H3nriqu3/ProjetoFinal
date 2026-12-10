@@ -10,8 +10,21 @@ async function mostrarCurriculoEspecifico(id) {
     return await curriculoRepository.buscarPorId(id)
 }
 
+export const IDADE_MINIMA = 14
+
+async function validarIdadeMinima(dataNascimento) {
+    let idade = await calcIdade(dataNascimento)
+    if (isNaN(idade)) {
+        throw new Error("Informe uma data de nascimento válida!")
+    }
+    if (idade < IDADE_MINIMA) {
+        throw new Error(`É preciso ter pelo menos ${IDADE_MINIMA} anos para cadastrar um currículo.`)
+    }
+    return idade
+}
+
 async function criarCurriculo(dados) {
-    let idade = await calcIdade(dados.dataNascimento)
+    let idade = await validarIdadeMinima(dados.dataNascimento)
     
     if(idade >= 16 && idade <= 21 && dados.estudando === true){
         dados.categoria = "Estágiario"
@@ -26,7 +39,7 @@ async function criarCurriculo(dados) {
 
 async function atualizarCurriculo(id, dados) {
 
-    let idade = await calcIdade(dados.dataNascimento)
+    let idade = await validarIdadeMinima(dados.dataNascimento)
     
     if(idade >= 16 && idade <= 21 && dados.estudando === true){
         dados.categoria = "Estágiario"
@@ -45,18 +58,10 @@ async function excluirCurriculo(id) {
 
 async function criarPDFdoCurriculo(id) {
     let curriculo = await curriculoRepository.buscarPorId(id)
-
-    let textoFormatado = `Nome: ${curriculo.nome}
-Email: ${curriculo.email}
-Telefone: ${curriculo.telefone}
-Data Nascimento: ${curriculo.dataNascimento}
-Genêro: ${curriculo.genero}
-Formação: ${curriculo.formacao}
-Vaga: ${curriculo.vaga}
-Categoria: ${curriculo.categoria}
-Detalhes e informações extras: ${curriculo.detalhesDescricao}
-`
-    let PDF = await PDFCurriculo(textoFormatado)
-    return await PDF
+    if (curriculo === null) {
+        throw new Error("O ID não retornou nada")
+    }
+    let idade = await calcIdade(curriculo.dataNascimento)
+    return await PDFCurriculo({ ...curriculo.toObject(), idade })
 }
 export default {mostrarCurriculos, mostrarCurriculoEspecifico, criarCurriculo, atualizarCurriculo, excluirCurriculo, criarPDFdoCurriculo}

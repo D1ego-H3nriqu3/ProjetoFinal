@@ -1,3 +1,4 @@
+import path from "node:path";
 import curriculoService from "../services/curriculoService.js";
 
 async function mostrarCurriculos(req, res){
@@ -26,7 +27,8 @@ async function criarCurriculo(req, res){
 
         let curriculo = await curriculoService.criarCurriculo(req.body)
 
-        res.status(201).send({mensagem: "Curriculo criado com sucesso!"})
+        // O id foi acrescentado para o site abrir o currículo recém-criado
+        res.status(201).send({mensagem: "Curriculo criado com sucesso!", id: curriculo._id})
     }catch(erro){
         res.status(400).send({erro: erro.message})
     }
@@ -89,6 +91,12 @@ async function criarPDF(req, res) {
 
         if(curriculo === null){
             return res.status(404).send({mensagem: "O ID não retornou nada"})
+        }
+
+        // Site: com ?download=true o PDF gerado é enviado como arquivo.
+        // Sem o parâmetro, o comportamento original continua (devolve o nome do arquivo).
+        if(req.query.download === "true"){
+            return res.download(path.resolve(curriculo), "curriculo.pdf")
         }
 
         res.send(curriculo)

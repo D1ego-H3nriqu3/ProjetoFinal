@@ -1,3 +1,4 @@
+import path from "node:path";
 import respostasService from "../services/respostasService.js";
 import entrevistaService from "../services/entrevistaService.js";
 
@@ -35,7 +36,8 @@ async function enviarRespostas(req, res){
 
         let respostas = await respostasService.enviarRespostas(req.body, nome)
 
-        res.status(201).send({mensagem: "Respostas enviadas com sucesso!"})
+        // Além da mensagem original, devolve o id e o retorno para o site mostrar o resultado na hora
+        res.status(201).send({mensagem: "Respostas enviadas com sucesso!", id: respostas._id, analise: respostas.analise})
     }catch(erro){
         res.status(400).send({erro: erro.message})
     }
@@ -47,6 +49,11 @@ async function criarPDFdaEntrevistaeRespostas(req, res) {
 
         if(EntrevistaRespostas === null){
             return res.status(404).send({mensagem: "O ID não retornou nada"})
+        }
+
+        // Site: com ?download=true o PDF gerado é enviado como arquivo.
+        if(req.query.download === "true"){
+            return res.download(path.resolve(EntrevistaRespostas), "entrevista.pdf")
         }
 
         res.send(EntrevistaRespostas)

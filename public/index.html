@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vínculo — currículo e entrevista online</title>
+  <meta name="description" content="Cadastre seu currículo, responda à entrevista da vaga escolhida e receba o retorno da equipe de seleção. Site feito para ser usado por todas as pessoas.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#285593">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+  <!-- Aplica as preferências de acessibilidade salvas antes da primeira pintura (evita "piscar" de tema/tamanho). -->
+  <script>
+    try {
+      var p = JSON.parse(localStorage.getItem("vinculo.prefs") || "{}"), r = document.documentElement;
+      if (p.tema) r.dataset.tema = p.tema;
+      if (p.tamanho) r.dataset.tamanho = p.tamanho;
+      if (p.espacamento) r.dataset.espacamento = "amplo";
+      if (p.fonte) r.dataset.fonte = "legivel";
+      if (p.movimento) r.dataset.movimento = "reduzido";
+    } catch (e) { /* sem armazenamento: usa o padrão */ }
+  </script>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <div class="links-pulo" id="links-pulo">
+    <a href="#conteudo" data-alvo="conteudo">Pular para o conteúdo</a>
+    <a href="#menu-principal" data-alvo="menu-principal">Ir para o menu</a>
+    <a href="#rodape" data-alvo="rodape">Ir para o rodapé</a>
+  </div>
+
+  <header id="topo" class="topo"></header>
+  <main id="conteudo" tabindex="-1">
+    <p class="carregando-inicial">Carregando…</p>
+  </main>
+  <footer id="rodape" class="rodape" tabindex="-1"></footer>
+
+  <!-- Regiões que leitores de tela anunciam quando o texto muda -->
+  <div id="anuncio-educado" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="anuncio-urgente" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="aviso-sem-js">
+      Este site precisa de JavaScript para funcionar. Ative o JavaScript no seu navegador e recarregue a página.
+    </div>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

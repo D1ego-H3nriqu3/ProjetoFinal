@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Base: reset leve, tipografia, layout e acessibilidade global
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-block: 2rem;   /* o foco nunca fica colado à borda da tela (WCAG 2.4.11) */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-fundo);
+  color: var(--c-texto);
+  font-family: var(--fonte);
+  font-size: var(--t-base);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+main { flex: 1 0 auto; outline: none; }
+
+/* --- Tipografia ---------------------------------------------------------- */
+h1, h2, h3, h4 {
+  margin: 0 0 0.5em;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  color: var(--c-texto);
+  text-wrap: balance;
+}
+h1 { font-size: var(--t-3xl); letter-spacing: -0.02em; }
+h2 { font-size: var(--t-2xl); }
+h3 { font-size: var(--t-lg); }
+h4 { font-size: var(--t-base); }
+h1:focus { outline: none; }          /* o h1 recebe foco programático ao trocar de página */
+
+p, ul, ol, dl { margin: 0 0 1em; }
+p { max-width: var(--leitura); text-wrap: pretty; }
+small { font-size: var(--t-xs); }
+strong { font-weight: 700; }
+
+a {
+  color: var(--c-link);
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--c-link-hover); text-decoration-thickness: 0.15em; }
+
+hr { border: 0; border-top: 1px solid var(--c-borda); margin: 2rem 0; }
+
+/* --- Foco visível: anel afastado do elemento, sempre sobre o fundo da página --- */
+:focus-visible {
+  outline: 3px solid var(--c-foco);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+::selection { background: var(--c-primaria); color: var(--c-primaria-texto); }
+
+/* --- Utilitários --------------------------------------------------------- */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.pagina { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem); }
+
+.pilha > * + * { margin-block-start: var(--esp, 1rem); }
+.agrupar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.agrupar--fim { justify-content: flex-end; }
+.texto-suave { color: var(--c-texto-suave); }
+.sem-margem { margin: 0; }
+
+.carregando-inicial { padding: 3rem 1rem; text-align: center; color: var(--c-texto-suave); }
+
+.aviso-sem-js {
+  padding: 1rem; margin: 1rem; border: 2px solid var(--c-erro-borda);
+  background: var(--c-erro-fundo); color: var(--c-erro-texto); border-radius: var(--raio-painel);
+}
+
+/* --- Links de pulo (visíveis só ao receber foco) --------------------------- */
+.links-pulo a {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  inset-block-start: -10rem;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  background: var(--c-primaria);
+  color: var(--c-primaria-texto);
+  font-weight: 600;
+  border-radius: var(--raio-controle);
+  text-decoration: none;
+}
+.links-pulo a:focus { inset-block-start: 0.75rem; outline-offset: 3px; }
+
+/* --- Movimento ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+:root[data-movimento="reduzido"] *,
+:root[data-movimento="reduzido"] *::before,
+:root[data-movimento="reduzido"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* --- Modo de cores forçadas do Windows ------------------------------------ */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; }
+  .botao, .campo__controle, .painel, .cartao { border: 2px solid CanvasText; }
+}
+
+/* --- Impressão ------------------------------------------------------------ */
+@media print {
+  .topo, .rodape, .links-pulo, .acoes-pagina, [data-nao-imprimir] { display: none !important; }
+  body { background: #fff; color: #000; }
+}
